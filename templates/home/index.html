@@ -1,0 +1,348 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Smith &amp; Associates | Law Firm</title>
+  <style>
+    /* ── Reset & base ── */
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: Georgia, 'Times New Roman', serif;
+      color: #1a1a2e;
+      background: #faf9f6;
+      line-height: 1.7;
+    }
+    a { color: inherit; text-decoration: none; }
+
+    /* ── Colour palette ── */
+    :root {
+      --gold:   #b8962e;
+      --dark:   #1a1a2e;
+      --mid:    #2d2d44;
+      --light:  #faf9f6;
+      --grey:   #f2f0eb;
+    }
+
+    /* ── Nav ── */
+    header {
+      background: var(--dark);
+      color: #fff;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 1rem 2.5rem;
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      box-shadow: 0 2px 8px rgba(0,0,0,.35);
+    }
+    .logo {
+      font-size: 1.4rem;
+      font-weight: bold;
+      letter-spacing: .04em;
+    }
+    .logo span { color: var(--gold); }
+    nav a {
+      color: #ccc;
+      margin-left: 2rem;
+      font-family: 'Helvetica Neue', Arial, sans-serif;
+      font-size: .9rem;
+      letter-spacing: .06em;
+      text-transform: uppercase;
+      transition: color .2s;
+    }
+    nav a:hover { color: var(--gold); }
+
+    /* ── Hero ── */
+    .hero {
+      background: linear-gradient(135deg, var(--dark) 0%, var(--mid) 100%);
+      color: #fff;
+      text-align: center;
+      padding: 7rem 1.5rem 6rem;
+    }
+    .hero h1 {
+      font-size: clamp(2rem, 5vw, 3.4rem);
+      letter-spacing: .03em;
+      margin-bottom: 1rem;
+    }
+    .hero h1 span { color: var(--gold); }
+    .hero p {
+      font-family: 'Helvetica Neue', Arial, sans-serif;
+      font-size: 1.1rem;
+      color: #ccc;
+      max-width: 540px;
+      margin: 0 auto 2.2rem;
+    }
+    .btn {
+      display: inline-block;
+      background: var(--gold);
+      color: #fff;
+      padding: .8rem 2.2rem;
+      border-radius: 3px;
+      font-family: 'Helvetica Neue', Arial, sans-serif;
+      font-size: .95rem;
+      letter-spacing: .06em;
+      text-transform: uppercase;
+      transition: opacity .2s;
+    }
+    .btn:hover { opacity: .85; }
+
+    /* ── Section shared ── */
+    section { padding: 5rem 1.5rem; }
+    .container { max-width: 1000px; margin: 0 auto; }
+    .section-title {
+      text-align: center;
+      font-size: 1.9rem;
+      margin-bottom: .5rem;
+    }
+    .section-title span { color: var(--gold); }
+    .divider {
+      width: 56px; height: 3px;
+      background: var(--gold);
+      margin: .6rem auto 2.8rem;
+      border-radius: 2px;
+    }
+
+    /* ── About ── */
+    .about { background: var(--grey); }
+    .about p {
+      text-align: center;
+      max-width: 700px;
+      margin: 0 auto;
+      font-size: 1.05rem;
+      color: #333;
+    }
+
+    /* ── Practice areas ── */
+    .areas { background: var(--light); }
+    .cards {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 1.5rem;
+    }
+    .card {
+      background: #fff;
+      border-top: 4px solid var(--gold);
+      border-radius: 4px;
+      padding: 1.8rem 1.4rem;
+      box-shadow: 0 2px 10px rgba(0,0,0,.07);
+      text-align: center;
+    }
+    .card .icon { font-size: 2rem; margin-bottom: .7rem; }
+    .card h3 {
+      font-size: 1.05rem;
+      margin-bottom: .5rem;
+      color: var(--dark);
+    }
+    .card p {
+      font-family: 'Helvetica Neue', Arial, sans-serif;
+      font-size: .88rem;
+      color: #555;
+    }
+
+    /* ── Team ── */
+    .team { background: var(--grey); }
+    .team-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 1.8rem;
+    }
+    .member {
+      background: #fff;
+      border-radius: 4px;
+      padding: 2rem 1.5rem;
+      text-align: center;
+      box-shadow: 0 2px 10px rgba(0,0,0,.07);
+    }
+    .avatar {
+      width: 72px; height: 72px;
+      background: var(--dark);
+      border-radius: 50%;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 1.7rem;
+      color: var(--gold);
+      margin: 0 auto 1rem;
+    }
+    .member h3 { font-size: 1rem; margin-bottom: .25rem; }
+    .member p {
+      font-family: 'Helvetica Neue', Arial, sans-serif;
+      font-size: .85rem;
+      color: var(--gold);
+    }
+
+    /* ── Contact ── */
+    .contact { background: var(--dark); color: #fff; }
+    .contact .section-title { color: #fff; }
+    .contact-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 2rem;
+      text-align: center;
+    }
+    .contact-item .ci-icon { font-size: 1.8rem; color: var(--gold); margin-bottom: .6rem; }
+    .contact-item h4 {
+      font-family: 'Helvetica Neue', Arial, sans-serif;
+      font-size: .85rem;
+      text-transform: uppercase;
+      letter-spacing: .08em;
+      color: #aaa;
+      margin-bottom: .3rem;
+    }
+    .contact-item p, .contact-item a {
+      font-family: 'Helvetica Neue', Arial, sans-serif;
+      font-size: .98rem;
+      color: #ddd;
+      line-height: 1.6;
+    }
+    .contact-item a:hover { color: var(--gold); }
+
+    /* ── Footer ── */
+    footer {
+      background: #111;
+      color: #666;
+      text-align: center;
+      padding: 1.4rem;
+      font-family: 'Helvetica Neue', Arial, sans-serif;
+      font-size: .82rem;
+    }
+    footer span { color: var(--gold); }
+  </style>
+</head>
+<body>
+
+  <!-- ── Header ── -->
+  <header>
+    <div class="logo">Smith <span>&amp;</span> Associates</div>
+    <nav>
+      <a href="#about">About</a>
+      <a href="#areas">Practice Areas</a>
+      <a href="#team">Our Team</a>
+      <a href="#contact">Contact</a>
+    </nav>
+  </header>
+
+  <!-- ── Hero ── -->
+  <div class="hero">
+    <h1>Trusted Legal Counsel<br>You Can <span>Count On</span></h1>
+    <p>Smith &amp; Associates has served individuals and businesses with integrity and excellence for over 30 years.</p>
+    <a href="#contact" class="btn">Get in Touch</a>
+  </div>
+
+  <!-- ── About ── -->
+  <section class="about" id="about">
+    <div class="container">
+      <h2 class="section-title">About <span>Us</span></h2>
+      <div class="divider"></div>
+      <p>
+        Founded in 1993, Smith &amp; Associates is a full-service law firm dedicated to providing
+        comprehensive legal solutions. Our team of seasoned attorneys brings decades of combined
+        experience across corporate, family, real estate, and criminal law — always putting our
+        clients' best interests first.
+      </p>
+    </div>
+  </section>
+
+  <!-- ── Practice Areas ── -->
+  <section class="areas" id="areas">
+    <div class="container">
+      <h2 class="section-title">Practice <span>Areas</span></h2>
+      <div class="divider"></div>
+      <div class="cards">
+        <div class="card">
+          <div class="icon">🏢</div>
+          <h3>Corporate Law</h3>
+          <p>Business formation, contracts, mergers &amp; acquisitions.</p>
+        </div>
+        <div class="card">
+          <div class="icon">👨‍👩‍👧</div>
+          <h3>Family Law</h3>
+          <p>Divorce, custody, adoption, and domestic relations.</p>
+        </div>
+        <div class="card">
+          <div class="icon">🏠</div>
+          <h3>Real Estate</h3>
+          <p>Residential &amp; commercial transactions, disputes, and zoning.</p>
+        </div>
+        <div class="card">
+          <div class="icon">⚖️</div>
+          <h3>Criminal Defense</h3>
+          <p>Skilled representation for misdemeanor and felony matters.</p>
+        </div>
+        <div class="card">
+          <div class="icon">📜</div>
+          <h3>Estate Planning</h3>
+          <p>Wills, trusts, probate, and asset protection strategies.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ── Team ── -->
+  <section class="team" id="team">
+    <div class="container">
+      <h2 class="section-title">Our <span>Team</span></h2>
+      <div class="divider"></div>
+      <div class="team-grid">
+        <div class="member">
+          <div class="avatar">⚖</div>
+          <h3>Jonathan Smith</h3>
+          <p>Founding Partner</p>
+        </div>
+        <div class="member">
+          <div class="avatar">⚖</div>
+          <h3>Margaret Holloway</h3>
+          <p>Senior Partner — Corporate</p>
+        </div>
+        <div class="member">
+          <div class="avatar">⚖</div>
+          <h3>David Chen</h3>
+          <p>Partner — Real Estate</p>
+        </div>
+        <div class="member">
+          <div class="avatar">⚖</div>
+          <h3>Priya Nair</h3>
+          <p>Associate — Family Law</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ── Contact ── -->
+  <section class="contact" id="contact">
+    <div class="container">
+      <h2 class="section-title">Contact <span>Us</span></h2>
+      <div class="divider"></div>
+      <div class="contact-grid">
+        <div class="contact-item">
+          <div class="ci-icon">📍</div>
+          <h4>Address</h4>
+          <p>350 Park Avenue, Suite 1200<br>New York, NY 10022</p>
+        </div>
+        <div class="contact-item">
+          <div class="ci-icon">📞</div>
+          <h4>Phone</h4>
+          <a href="tel:+12125550198">(212) 555-0198</a>
+        </div>
+        <div class="contact-item">
+          <div class="ci-icon">✉️</div>
+          <h4>Email</h4>
+          <a href="mailto:info@smithassociateslaw.com">info@smithassociateslaw.com</a>
+        </div>
+        <div class="contact-item">
+          <div class="ci-icon">🕐</div>
+          <h4>Office Hours</h4>
+          <p>Mon – Fri: 9 AM – 6 PM<br>Sat: 10 AM – 2 PM</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ── Footer ── -->
+  <footer>
+    &copy; 2025 <span>Smith &amp; Associates</span>. All rights reserved.
+    &nbsp;|&nbsp; 350 Park Avenue, New York, NY 10022
+  </footer>
+
+</body>
+</html>
